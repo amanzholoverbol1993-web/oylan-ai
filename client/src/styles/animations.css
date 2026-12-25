@@ -1,0 +1,176 @@
+/*
+ * OYLAN AI — GPU-friendly Keyframes (transform & opacity only)
+ * Automatically paused when prefers-reduced-motion or tab hidden (.fx-paused).
+ */
+
+@keyframes oylanFxAuroraDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.75;
+  }
+}
+
+@keyframes oylanFxAuroraDriftAlt {
+  0% {
+    transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.02);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) rotate(4deg) scale(1.08);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(3%, 2%, 0) rotate(0deg) scale(1.02);
+    opacity: 0.65;
+  }
+}
+
+@keyframes oylanFxParticleFloat {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--fx-p-opacity, 0.38);
+  }
+  82% {
+    opacity: var(--fx-p-opacity, 0.38);
+  }
+  100% {
+    transform: translate3d(var(--fx-p-dx, 14px), var(--fx-p-dy, -68px), 0);
+    opacity: 0;
+  }
+}
+
+@keyframes oylanFxOrbBreath {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.024);
+    opacity: 1;
+  }
+}
+
+@keyframes oylanFxOrbRingPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.52;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes oylanFxOrbSuccess {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes oylanFxMsgEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes oylanFxHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Rare subtle sheen across OYLAN AI wordmark (2.5s sweep, ~12s cycle) */
+@keyframes oylanFxLogoShine {
+  0%, 76% {
+    transform: translateX(-130%) skewX(-18deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  96% {
+    transform: translateX(180%) skewX(-18deg);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(200%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+/* Focus-only subtle conic border sweep (adapted from Star Border principle) */
+@keyframes oylanFxBorderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes oylanFxDotPulse {
+  0%, 80%, 100% {
+    transform: scale(0.75);
+    opacity: 0.42;
+  }
+  40% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* Background tab pause & reduced motion accessibility */
+.fx-paused .fx-anim,
+.fx-paused .fx-particle,
+.fx-paused .fx-aurora-wave,
+.fx-paused .fx-logo-sheen::after,
+.fx-paused .fx-orb-ring,
+.fx-paused .oylan-orb-wrap * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-fx="on"] .fx-anim,
+  [data-fx="on"] .fx-particle,
+  [data-fx="on"] .fx-aurora-wave,
+  [data-fx="on"] .fx-logo-sheen::after,
+  [data-fx="on"] .fx-orb-ring,
+  [data-fx="on"] .fx-orb-success-burst,
+  [data-fx="on"] .fx-thinking-dot,
+  [data-fx="on"] .composer-fx-ring,
+  [data-fx="on"] .msg-wrap,
+  [data-fx="on"] .home-hero {
+    animation: none !important;
+    transition: none !important;
+  }
+}

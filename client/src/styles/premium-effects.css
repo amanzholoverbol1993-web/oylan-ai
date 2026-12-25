@@ -1,0 +1,456 @@
+/*
+ * OYLAN AI — Premium Visual Effects (scoped under [data-fx="on"])
+ * Preserves original background, Kazakh ornaments, emerald Shanyraq orb, layout & text.
+ */
+
+/* --- 4.1 Atmospheric Ambient Lighting & 4.2 Subtle Aurora Waves --- */
+.fx-ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-ambient-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 24%, rgba(0, 200, 150, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 36% at 84% 72%, rgba(0, 255, 179, 0.05) 0%, transparent 72%),
+    radial-gradient(ellipse 38% 28% at 14% 78%, rgba(212, 175, 55, 0.05) 0%, transparent 68%);
+}
+
+[data-theme="light"] .fx-ambient-glow {
+  opacity: 0.4;
+}
+
+.fx-aurora-wave {
+  position: absolute;
+  width: 72vw;
+  height: 44vh;
+  border-radius: 50%;
+  filter: blur(68px);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.fx-aurora-1 {
+  top: -12vh;
+  left: 8vw;
+  background: radial-gradient(circle, rgba(0, 200, 150, 0.09) 0%, rgba(0, 255, 179, 0.03) 50%, transparent 74%);
+  animation: oylanFxAuroraDrift 19s ease-in-out infinite;
+}
+
+.fx-aurora-2 {
+  bottom: -14vh;
+  right: 4vw;
+  width: 64vw;
+  height: 38vh;
+  background: radial-gradient(circle, rgba(0, 200, 150, 0.065) 0%, rgba(212, 175, 55, 0.04) 48%, transparent 72%);
+  animation: oylanFxAuroraDriftAlt 23s ease-in-out infinite;
+}
+
+[data-theme="light"] .fx-aurora-wave {
+  opacity: 0.32;
+}
+
+/* Subtle gold rim enhancing existing Kazakh ornamental backdrop */
+[data-fx="on"] .bg-shanyraq-watermark {
+  opacity: 0.11;
+  filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.18));
+}
+
+/* --- 4.3 Floating Particles (<= 26 desktop, <= 9 mobile, 1-3px, low opacity) --- */
+.fx-particles-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fx-particle {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+  animation: oylanFxParticleFloat var(--fx-p-dur, 18s) ease-in-out var(--fx-p-delay, 0s) infinite;
+}
+
+.fx-particle.emerald {
+  background: #00ffb3;
+  box-shadow: 0 0 6px rgba(0, 255, 179, 0.48);
+}
+
+.fx-particle.gold {
+  background: #d4af37;
+  box-shadow: 0 0 6px rgba(212, 175, 55, 0.45);
+}
+
+[data-theme="light"] .fx-particles-layer {
+  opacity: 0.25;
+}
+
+/* --- 5. OrbLighting wrapper (enhances existing <OylanOrb /> without replacing it!) --- */
+.fx-orb-lighting {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fx-orb-lighting .oylan-orb-wrap {
+  position: relative;
+  z-index: 2;
+}
+
+.fx-orb-lighting-hero {
+  animation: oylanFxOrbBreath 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fx-orb-lighting-hero.is-thinking,
+.fx-orb-lighting-hero.is-typing {
+  animation-duration: 3.2s;
+}
+
+.fx-orb-lighting-hero.is-explaining {
+  animation-duration: 4.5s;
+}
+
+.fx-orb-lighting-hero.is-error {
+  animation: none;
+  opacity: 0.88;
+}
+
+.fx-orb-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  z-index: 1;
+}
+
+.fx-orb-lighting-hero .fx-orb-ring {
+  width: 176px;
+  height: 176px;
+  margin-top: -12px;
+}
+
+.fx-orb-lighting-compact .fx-orb-ring {
+  width: 52px;
+  height: 52px;
+}
+
+.fx-orb-lighting.is-thinking .fx-orb-ring-1 {
+  border: 1.5px solid rgba(0, 255, 179, 0.48);
+  animation: oylanFxOrbRingPulse 1.8s var(--fx-ease) infinite;
+}
+
+.fx-orb-lighting.is-thinking .fx-orb-ring-2 {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  animation: oylanFxOrbRingPulse 1.8s var(--fx-ease) 0.9s infinite;
+}
+
+.fx-orb-lighting.is-explaining .fx-orb-ring-1 {
+  border: 1px solid rgba(0, 200, 150, 0.3);
+  animation: oylanFxOrbRingPulse 3.6s var(--fx-ease) infinite;
+}
+
+/* One-shot emerald + subtle gold pulse on verified CORRECT event (600-900ms) */
+.fx-orb-success-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 255, 179, 0.72);
+  box-shadow: 0 0 26px rgba(212, 175, 55, 0.45), inset 0 0 18px rgba(0, 255, 179, 0.35);
+  pointer-events: none;
+  z-index: 3;
+  margin-left: -50%;
+  margin-top: -50%;
+  animation: oylanFxOrbSuccess 820ms var(--fx-ease) forwards;
+}
+
+/* --- 7.3 Message & Hero Entrance (never re-runs on streaming tokens) --- */
+[data-fx="on"] .home-hero {
+  animation: oylanFxHeroEnter var(--fx-dur-enter) var(--fx-ease) both;
+}
+
+[data-fx="on"] .msg-wrap {
+  animation: oylanFxMsgEnter var(--fx-dur-msg) var(--fx-ease) both;
+}
+
+/* --- 7.4 ThinkingIndicator (3 subtle emerald dots + kk/ru label) --- */
+.fx-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.fx-thinking-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.fx-thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fx-neon-mint);
+  box-shadow: 0 0 8px rgba(0, 255, 179, 0.55);
+  animation: oylanFxDotPulse 1.3s ease-in-out infinite;
+}
+
+.fx-thinking-dot:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.fx-thinking-dot:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+/* --- 8. Focus-only Star Border sheen on .composer --- */
+[data-fx="on"] .composer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color var(--fx-dur-micro) var(--fx-ease),
+    background var(--fx-dur-micro) var(--fx-ease),
+    box-shadow var(--fx-dur-micro) var(--fx-ease);
+}
+
+[data-fx="on"] .composer > * {
+  position: relative;
+  z-index: 2;
+}
+
+[data-fx="on"] .composer-fx-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 220ms var(--fx-ease);
+  overflow: hidden;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+[data-fx="on"] .composer-fx-ring::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  margin-left: -110%;
+  margin-top: -110%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    rgba(0, 255, 179, 0.72) 288deg,
+    rgba(212, 175, 55, 0.52) 322deg,
+    transparent 360deg
+  );
+  animation: oylanFxBorderSpin 4.5s linear infinite;
+  animation-play-state: paused;
+}
+
+[data-fx="on"] .composer:focus-within {
+  border-color: var(--fx-glass-border-strong);
+  background: rgba(6, 40, 33, 0.78);
+  box-shadow: var(--fx-glass-highlight), 0 10px 34px rgba(0, 0, 0, 0.24), 0 0 18px rgba(0, 200, 150, 0.14);
+}
+
+[data-theme="light"][data-fx="on"] .composer:focus-within {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+[data-fx="on"] .composer:focus-within .composer-fx-ring {
+  opacity: 1;
+}
+
+[data-fx="on"] .composer:focus-within .composer-fx-ring::before {
+  animation-play-state: running;
+}
+
+/* --- 9. Premium Microinteractions on Buttons --- */
+[data-fx="on"] .composer-send-btn,
+[data-fx="on"] .composer-icon-btn,
+[data-fx="on"] .quick-chip,
+[data-fx="on"] .btn-primary,
+[data-fx="on"] .btn-ghost,
+[data-fx="on"] .profile-pill,
+[data-fx="on"] .icon-btn {
+  transition:
+    transform var(--fx-dur-micro) var(--fx-ease),
+    box-shadow var(--fx-dur-micro) var(--fx-ease),
+    border-color var(--fx-dur-micro) var(--fx-ease),
+    background var(--fx-dur-micro) var(--fx-ease),
+    opacity var(--fx-dur-micro) var(--fx-ease);
+}
+
+[data-fx="on"] .composer-send-btn:not(:disabled):hover,
+[data-fx="on"] .btn-primary:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 22px rgba(0, 200, 150, 0.34);
+}
+
+[data-fx="on"] .composer-icon-btn:not(:disabled):hover,
+[data-fx="on"] .quick-chip:not(:disabled):hover,
+[data-fx="on"] .profile-pill:hover,
+[data-fx="on"] .icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--fx-glass-border-strong);
+  box-shadow: var(--fx-glass-highlight), 0 4px 14px rgba(0, 200, 150, 0.14);
+}
+
+[data-fx="on"] button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+[data-fx="on"] button:focus-visible,
+[data-fx="on"] textarea:focus-visible,
+[data-fx="on"] input:focus-visible,
+[data-fx="on"] select:focus-visible {
+  outline: 2px solid var(--fx-neon-mint);
+  outline-offset: 2px;
+}
+
+[data-fx="on"] .composer textarea:focus-visible {
+  outline: none;
+}
+
+/* --- 10. Spotlight Card (adapted from React Bits SpotlightCard masked border principle) --- */
+.fx-spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  transition:
+    transform var(--fx-dur-card) var(--fx-ease),
+    border-color var(--fx-dur-card) var(--fx-ease),
+    box-shadow var(--fx-dur-card) var(--fx-ease),
+    background var(--fx-dur-card) var(--fx-ease);
+}
+
+.fx-spotlight-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.fx-spotlight-card svg {
+  transition: transform var(--fx-dur-card) var(--fx-ease), filter var(--fx-dur-card) var(--fx-ease);
+}
+
+.fx-spotlight-glow,
+.fx-spotlight-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--fx-dur-card) var(--fx-ease);
+}
+
+.fx-spotlight-glow {
+  z-index: 0;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 255, 179, 0.16),
+    rgba(212, 175, 55, 0.05) 45%,
+    transparent 74%
+  );
+}
+
+.fx-spotlight-border {
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(
+    180px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 255, 179, 0.62),
+    rgba(212, 175, 55, 0.25) 45%,
+    transparent 72%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-spotlight-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--fx-glass-highlight), var(--fx-glass-shadow-hover);
+    border-color: var(--fx-glass-border-strong);
+  }
+  .fx-spotlight-card:hover .fx-spotlight-glow,
+  .fx-spotlight-card:hover .fx-spotlight-border {
+    opacity: 1;
+  }
+  .fx-spotlight-card:hover svg {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 8px rgba(0, 255, 179, 0.45));
+  }
+}
+
+@media (hover: none) {
+  .fx-spotlight-card:active {
+    transform: scale(0.97);
+    border-color: var(--fx-glass-border-strong);
+  }
+}
+
+/* --- 11. ShinyLogo (rare subtle highlight sweep, 2.5s sweep / ~12s cycle) --- */
+.fx-logo-sheen {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 6px;
+  padding-inline: 1px;
+}
+
+.fx-logo-sheen::after {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(232, 255, 247, 0.5) 50%,
+    transparent 100%
+  );
+  transform: translateX(-130%) skewX(-18deg);
+  pointer-events: none;
+  animation: oylanFxLogoShine 12.5s ease-in-out infinite;
+}
+
+@media (max-width: 480px), (max-height: 620px) {
+  .fx-orb-lighting-hero .fx-orb-ring {
+    width: 132px;
+    height: 132px;
+  }
+}

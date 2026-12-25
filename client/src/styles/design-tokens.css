@@ -1,0 +1,40 @@
+/*
+ * OYLAN AI — Isolated Premium Design Tokens
+ * Kazakh Futuristic Glassmorphism (Emerald Green + Subtle Gold + Holographic Depth)
+ * Namespaced under --fx-* so existing root variables are never overwritten.
+ */
+:root {
+  --fx-deep-emerald: #031b16;
+  --fx-dark-forest: #062a22;
+  --fx-emerald: #00c896;
+  --fx-neon-mint: #00ffb3;
+  --fx-soft-mint: #a7f3d0;
+  --fx-gold: #d4af37;
+  --fx-soft-white: #e8fff7;
+
+  --fx-glass-bg: rgba(5, 35, 29, 0.55);
+  --fx-glass-bg-strong: rgba(5, 32, 26, 0.78);
+  --fx-glass-bg-fallback: rgba(6, 36, 30, 0.94);
+  --fx-glass-border: rgba(129, 255, 210, 0.15);
+  --fx-glass-border-strong: rgba(129, 255, 210, 0.32);
+  --fx-glass-highlight: inset 0 1px 0 rgba(232, 255, 247, 0.14);
+  --fx-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --fx-glass-shadow-hover: 0 14px 40px rgba(0, 0, 0, 0.28), 0 0 24px rgba(0, 200, 150, 0.14);
+
+  --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fx-dur-micro: 200ms;
+  --fx-dur-card: 260ms;
+  --fx-dur-msg: 250ms;
+  --fx-dur-enter: 420ms;
+}
+
+[data-theme="light"] {
+  --fx-glass-bg: rgba(255, 255, 255, 0.72);
+  --fx-glass-bg-strong: rgba(255, 255, 255, 0.9);
+  --fx-glass-bg-fallback: rgba(246, 252, 249, 0.96);
+  --fx-glass-border: rgba(15, 157, 115, 0.22);
+  --fx-glass-border-strong: rgba(15, 157, 115, 0.42);
+  --fx-glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --fx-glass-shadow: 0 8px 28px rgba(6, 40, 34, 0.1);
+  --fx-glass-shadow-hover: 0 12px 34px rgba(6, 40, 34, 0.16), 0 0 18px rgba(15, 157, 115, 0.14);
+}
